@@ -9,8 +9,12 @@
 
 <body>
 
+    <?php
+    foreach ($users as $user) : ?>
+        <p>Nom : <?= htmlspecialchars($user->nom, ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Prenom : <?= htmlspecialchars($user->prenom, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endforeach ?>
 
-    <h1>Utilisateur : <?= htmlspecialchars($user->name) ?></h1><!--cherche le paramètre $name-->
 </body>
 
 </html>
