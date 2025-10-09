@@ -1,107 +1,135 @@
 <?php
-require 'controller/UserController.php';
-require 'controller/ProductController.php';
-require 'database.php';
-require 'model/dao/UserDAO.php';
+require_once 'database.php';
+require_once 'controller/UserController.php';
+require_once 'controller/ProductController.php';
+require_once 'model/dao/UserDAO.php';
+require_once 'model/dao/ProductDao.php';
 
+
+// //connexion à la BDD
 $pdo = Database::getConnection();
+
+// //création de l'userDAO
 $userDao = new UserDao($pdo);
-$users = $userDao->getAllUsers();
-echo "<br>";
+//$users = $userDao->getAllUsers();
+//echo "<br>";
 
-
-
-$user = new UserController($userDao);
-$user->AfficherUsers();
-
-
-
+// //créatiion du UserController avec le userDao
+//$user = new UserController($userDao);
+//$user->AfficherUsers();
 //var_dump($users);
+
+
+//création du ProductDao
+$productDao = new ProductDao($pdo);
+$productController = new ProductController($productDao);
+
+$page = $_GET["page"] ?? "product";
+
+$action = $_GET["action"] ?? "AfficherListeProduits";
+
+
+switch ($page) {
+
+    case "user":
+        //j'instancie une seule fois
+        $controller = new UserController($userDao);
+
+        switch ($action) {
+            case "AfficherUsers":
+                $controller->AfficherUsers();
+                break;
+
+            case "AfficherUser":
+                $controller->AfficherUser();
+                break;
+
+            case "SupprimerUtilisateur":
+                $controller->SupprimerUtilisateur();
+                break;
+
+            case "MiseAJourUtilisateur":
+                $controller->MiseAJourUtilisateur();
+                break;
+
+            case "AjouterUtilisateur":
+                $controller->AjouterUtilisateur();
+                break;
+
+            default:
+                echo "Erreur";
+        }
+        break;
+
+    case "product":
+
+        $controller = new ProductController($productDao);
+
+
+        switch ($action) {
+            case "AfficherListeProduits":
+                $controller->AfficherListeProduits();
+                break;
+
+            case "AfficherProduct":
+                $controller->AfficherProduct();
+                break;
+
+            case "SupprimerProduit":
+                $controller->SupprimerProduit();
+                break;
+
+            case "AjouterProduitByForm":
+                $controller->AjouterProduitByForm();
+
+            default:
+                echo "Erreur";
+        }
+        break;
+
+    default:
+        echo "Page non trouvée (404)";
+}
+
+
+
+
+
+
+
+
 
 
 
 //tentative avec un switch case comme dans la consigne
 
-$page = htmlspecialchars($_GET["page"]);
-
-switch ($page) { //variable à tester
-    case "user":
-        //       $controller = new UserController;
-        $user->AfficherUsers();
-        break;
-
-    case "product":
-        $controller = new ProductController;
-        $controller->AfficherProduct();
-        break;
-
-    case "products":
-        $controller = new ProductController;
-        $controller->AfficherListeProduits();
-        break;
-    default:
-        echo "Page non trouvée (404)";
-}
-
-//if ($_GET["page"] == "user") {
-//    echo "Bienvenue {$user->name}";
-//} else {
-//    echo "Produit {$product->title}";
-//}
-
-
-// if ($_GET["page"] == "user") {
-//     $controller = new UserController; //Contrôleurs qui instancient les modèles
-//     $controller->AfficherUsers();
-// } else if ($_GET["page"] == "product") {
-//     $controller = new ProductController;
-//     $controller->AfficherProduct();
-// } else if ($_GET["page"] == "products") {
-//     $controller = new ProductController;
-//     $controller->AfficherListeProduits();
+// Vérification si $_GET["page"] existe, sinon on met une valeur par défaut
+// if (isset($_GET["page"])) {
+//     $page = htmlspecialchars($_GET["page"]);
+// } else {
+//     $page = "default"; // ou "" pour afficher directement le message 404
 // }
 
+// switch ($page) { //variable à tester
+//     case "user": //j'ajouter une case à ma boucle pour gérér l'affichage d'un seul ID comme pour mes prouits
+//         //       $id = $_GET["id"];
+//         $controller = new UserController($userDao);
+//         $controller->AfficherUser();
+//         break;
 
-// $controller = new UserController; //instancier le controller
-// $controller->AfficherUser(); //appeler la méthode
-
-// $controller = new ProductController;
-// $controller->AfficherProduct();
-
-
-//appel à la base de données
-
-
-// $pdo = new PDO("mysql:host=localhost;dbname=base_test_mcv;", "root", ""); //3 paramètres  : accès BDD, Username, et password
-
-// // try{}catch($e){echo "blabla" $e->getMessage()}
-
-// $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-// $query = "SELECT * FROM `USER`"; //`à cause du "s" manquant à user, on lui fait comprendre quue ce n'est pas un mot "réservé"
-
-// $stmt = $pdo->prepare($query);   //prepare = évite les injections sql
-// $stmt->execute(); //méthode "execute" sans paramètres ici la valeur entrée de la requête sql 'prepare'
-// //$data = $stmt->FetchAll(PDO::FETCH_ASSOC);   //valeur retournée par la requête fetchAll = tout, par défaut() un tableau associatif
-// $data = $stmt->FetchAll(PDO::FETCH_OBJ);
-// var_dump($data);
-
-
-
-// requête avec un ID
-
-
-// $id = 1;
-// $pdo = new PDO("mysql:host=localhost;dbname=base_test_mcv;", "root", "");
-// $query = "SELECT * FROM `USER` WHERE id=:id"; // éviter les injections malveillantes avec un "placeholder"
-// $stmt = $pdo->prepare($query);
-// $stmt->execute([":id" => $id]);
-// $data = $stmt->fetch(PDO::FETCH_OBJ); // 'f' minuscule
-// var_dump($data);
-
-// $pdo = new PDO("mysql:host=localhost;dbname=base_test_mcv;", "root", "");
-// $query = "SELECT id FROM `USER`";
-// $stmt = $pdo->prepare($query);
-// $stmt->execute();
-// $data = $stmt->fetchAll(PDO::FETCH_OBJ);
-// var_dump($data);
+//     case "users":
+//         $controller = new UserController($userDao); // CORRECTION : passage de $userDao au constructeur
+//         $controller->AfficherUsers(); // attention j'ai modifié mon AfficherUsers() avec un 's'
+//         break;
+//     case "product":
+//         //        $id = $_GET["id"]; //je stocke dans ma variable $id l'id du produit récupéré par la méthode GET (via URL)
+//         $controller = new ProductController($productDao);
+//         $controller->AfficherProduct();
+//         break;
+//     case "products":
+//         $controller = new ProductController($productDao);
+//         $controller->AfficherListeProduits();
+//         break;
+//     default:
+//         echo "Page non trouvée (404)";
+// }

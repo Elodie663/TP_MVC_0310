@@ -10,11 +10,34 @@
 <body>
 
 
-    <h1>Liste des produits : </h1><!--cherche le paramètre $title-->
-    <?php foreach ($products as $product) { ?> <!--je dois refermer la balise PHP après la boucle... -->
-        <p>Prix : <?= htmlspecialchars($product->title) ?></p> <!--j'affiche ici du HTML -->
-        <p>Prix : <?= htmlspecialchars($product->price) ?></p>
-    <?php    } ?><!-- et en rouvrir une pour l'accolade -->
+    <h1>Liste des produits : </h1>
+    <?php foreach ($products as $product): ?>
+
+
+
+
+        <p>Id : <?= htmlspecialchars($product->id) ?></p>
+        <p>Titre : <?= htmlspecialchars($product->titre) ?></p>
+        <p>Prix : <?= htmlspecialchars($product->prix) ?></p>
+        <p>Description : <?= htmlspecialchars($product->description) ?></p>
+        <a href="index.php?page=product&action=AfficherProduct&id=<?= htmlspecialchars($product->id) ?>">Voir le produit</a>
+    <?php endforeach; ?>
+
+
+    <h2>Ajouter un produit</h2>
+    <form action="index.php?page=product&action=AjouterProduitByForm" method="post">
+        <label for="titre">Titre :</label>
+        <input type="text" id="titre" name="titre" required><br>
+
+        <label for="prix">Prix :</label>
+        <input type="number" id="prix" name="prix" required><br>
+
+        <label for="description">Description :</label>
+        <textarea id="description" name="description" required></textarea><br>
+
+        <input type="submit" value="Ajouter le produit">
+    </form>
+    <a href="index.php?page=user&action=AfficherUsers">Retourner à la liste des utilisateurs</a>
 
 </body>
 

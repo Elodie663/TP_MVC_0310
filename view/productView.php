@@ -10,8 +10,26 @@
 <body>
 
 
-    <p>Nom du produit : <?= htmlspecialchars($product->title) ?></p><!--cherche le paramètre $title-->
-    <p>Prix : <?= htmlspecialchars($product->price) ?></p><!--cherche le paramètre $price-->
+
+    <h2>Supprimer le produit</h2>
+    <form action="index.php?page=product&action=SupprimerProduit&id=" method="post">
+        <input type="hidden" id="id" name="id" value="<?= htmlspecialchars($product->id) ?>">
+        <label for="nom">Titre : </label>
+        <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($product->titre) ?>" required>
+        <label for="prenom">Description</label>
+        <input type="text" id="description" name="description" value="<?= htmlspecialchars($product->description) ?>" required>
+        <label for="prenom">Prix : </label>
+        <input type="text" id="prix" name="prix" value="<?= htmlspecialchars($product->prix) ?>" required>
+        <input type="submit" value="Supprimer">
+    </form>
+
+
+
+    <a href="index.php?page=product&action=AfficherListeProduits">Retourner à la liste des produits</a>
+
+
+
+
 </body>
 
 </html>

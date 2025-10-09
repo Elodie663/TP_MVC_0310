@@ -1,12 +1,16 @@
 <?php
 class Product
 {
-    public $title;
-    public $price;
+    public $id;
+    public $titre;
+    public $prix;
+    public $description;
 
-    public function __construct($title, $price)
+    public function __construct($id, $titre, $prix, $description)
     {
-        $this->title = $title;
-        $this->price = $price;
+        $this->id = $id;
+        $this->titre = $titre;
+        $this->prix = $prix;
+        $this->description = $description;
     }
 }
