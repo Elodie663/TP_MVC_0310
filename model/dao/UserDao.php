@@ -15,13 +15,10 @@ class UserDao
         $query = "SELECT * FROM `user`";
         $stmt = $this->pdo->prepare($query);
         $stmt->execute();
-        //        $data = $stmt->fetchAll(PDO::FETCH_OBJ);
         $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        //    var_dump($data);
         $users = [];
         foreach ($data as $user) {
-            //            $user = new User($user->id);
-            $user = new User($user["id"], $user["nom"], $user["prenom"]); //pour le fetch tableau associatif
+            $user = new User($user["id"], $user["nom"], $user["prenom"]);
             $users[] = $user;
         }
         return $users;
@@ -35,13 +32,11 @@ class UserDao
         $stmt->execute([":id" => $id]);
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($data) { //si utilisateur crée un objet user
+        if ($data) {
             return new User($data["id"], $data["nom"], $data["prenom"]);
         }
-        return null;  // Si aucun user trouvé
+        return null;
     }
-
-
 
     //nouvelle méthode pour supprimer un utilisateur par son ID
     public function deleteUserById($id)
@@ -49,13 +44,6 @@ class UserDao
         $query = "DELETE FROM `user` WHERE `id` = :id";
         $stmt = $this->pdo->prepare($query);
         $stmt->execute([":id" => $id]);
-        //     $dataDelete = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        //     if ($dataDelete) {
-        //         return new User($dataDelete["id"], $dataDelete["nom"], $dataDelete["prenom"]);
-        //     }
-        //     return null;
-        // }
     }
 
     public function UpdateUtilisateur(User $user)
@@ -81,8 +69,3 @@ class UserDao
         ]);
     }
 }
-
-
-//puis users by id
-//delete id
-//add id

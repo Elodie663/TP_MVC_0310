@@ -9,12 +9,9 @@
 
 <body>
 
-
+    <!-- page spécifique à la vue en liste de tous les produits avec le formulaire en méthode POST pour l'ajout d'un produit -->
     <h1>Liste des produits : </h1>
     <?php foreach ($products as $product): ?>
-
-
-
 
         <p>Id : <?= htmlspecialchars($product->id) ?></p>
         <p>Titre : <?= htmlspecialchars($product->titre) ?></p>

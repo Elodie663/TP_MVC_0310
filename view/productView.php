@@ -9,7 +9,7 @@
 
 <body>
 
-
+    <!--page spécifique à la vue d'un produit -->
 
     <h2>Supprimer le produit</h2>
     <form action="index.php?page=product&action=SupprimerProduit&id=" method="post">
@@ -23,12 +23,7 @@
         <input type="submit" value="Supprimer">
     </form>
 
-
-
     <a href="index.php?page=product&action=AfficherListeProduits">Retourner à la liste des produits</a>
-
-
-
 
 </body>
 
